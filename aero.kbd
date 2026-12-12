@@ -1,0 +1,130 @@
+
+;;aerospace layer
+;; aerospace
+(deflayer aerospace
+  ;; esc      1     2     3     4     5     -     6     7     8     9     0
+  XX          XX    XX    XX    XX    XX    XX    XX    XX    XX    XX    XX
+  XX          @aCLS @aTIL @aBAL @aRSZ @aFLT XX    @fW1  @fW2  @fW3  @fW4  @aWBF
+  XX          XX    @aACC XX    lsft  XX    XX    @fHL  @fHJ  @fHK  @fHL_ XX
+  XX          XX    XX    XX    XX    @aFUL XX    XX    @aFBF @aMIN XX    XX
+              XX                        lsft                      XX
+)
+;; (deflayermap aerospace
+;;   ;; --- Focus, Move & Join ---
+;;   f   lsft
+;;   spc lsft
+;;   h @fHL
+;;   j @fHJ
+;;   k @fHK
+;;   l @fHL_
+;;   n @aFBF
+;;
+;;   ;; --- Workspaces ---
+;;   y   @fW1
+;;   u   @fW2
+;;   i   @fW3
+;;   o   @fW4
+;;   p   @aWBF
+;;
+;;   ;; --- Layout & Resize ---
+;;   q   @aCLS ;; close
+;;   w   @aTIL ;; layout tiles horizontal vertical
+;;   e   @aBAL ;; balance
+;;   r   @aRSZ ;; mode resize
+;;   t   @aFLT ;; layout floating tiling
+;;   s   @aACC ;; layout accordion horizontal vertical
+;;   b   @aFUL ;; fullscreen
+;;   m   @aMIN ;; minimize
+;; )
+;; focus, MOVE or join-with
+
+(defalias
+  ;; --- Focus & Move ---
+  aFL    (t! aero "focus left")
+  aFD    (t! aero "focus down")
+  aFU    (t! aero "focus up")
+  aFR    (t! aero "focus right")
+  aFBF   (t! aero "focus-back")
+
+  aML    (t! aero "move left")
+  aMD    (t! aero "move down")
+  aMU    (t! aero "move up")
+  aMR    (t! aero "move right")
+
+  ;; --- Join / Merge Containers ---
+  aJL    (t! aero "join left")
+  aJD    (t! aero "join down")
+  aJU    (t! aero "join up")
+  aJR    (t! aero "join right")
+
+  ;; --- Shifted Tap-Hold helpers (Tap = Move, Hold = Join) ---
+  thML (tap-hold 200 200 @aML @aJL)
+  thMD (tap-hold 200 200 @aMD @aJD)
+  thMU (tap-hold 200 200 @aMU @aJU)
+  thMR (tap-hold 200 200 @aMR @aJR)
+
+  ;; --- Final Direction Keys (Unshifted = Focus, Shifted = Tap-Hold) ---
+  fHL (fork @aFL @thML (lsft rsft))
+  fHJ (fork @aFD @thMD (lsft rsft))
+  fHK (fork @aFU @thMU (lsft rsft))
+  fHL_ (fork @aFR @thMR (lsft rsft))
+)
+
+;; focus, SEND or send-follow
+
+(defalias
+  ;; --- Workspaces ---
+  aW1    (t! aero "workspace 1")
+  aW2    (t! aero "workspace 2")
+  aW3    (t! aero "workspace 3")
+  aW4    (t! aero "workspace 4")
+  aWBF   (t! aero "back")
+
+  aS1    (t! aero "send 1")
+  aS2    (t! aero "send 2")
+  aS3    (t! aero "send 3")
+  aS4    (t! aero "send 4")
+
+  aMF1   (t! aero "send-follow 1")
+  aMF2   (t! aero "send-follow 2")
+  aMF3   (t! aero "send-follow 3")
+  aMF4   (t! aero "send-follow 4")
+
+  ;; --- Shifted Tap-Hold helpers (Tap = Send, Hold = Send & Follow) ---
+  thS1 (tap-hold 200 200 @aS1 @aMF1)
+  thS2 (tap-hold 200 200 @aS2 @aMF2)
+  thS3 (tap-hold 200 200 @aS3 @aMF3)
+  thS4 (tap-hold 200 200 @aS4 @aMF4)
+
+  ;; --- Final Workspace Keys (Unshifted = Switch, Shifted = Tap-Hold) ---
+  fW1 (fork @aW1 @thS1 (lsft rsft))
+  fW2 (fork @aW2 @thS2 (lsft rsft))
+  fW3 (fork @aW3 @thS3 (lsft rsft))
+  fW4 (fork @aW4 @thS4 (lsft rsft))
+)
+
+(defalias
+  ;; --- Layout & Resize ---
+  aRSZ   (t! aero "mode resize")
+  aTIL   (t! aero "layout tiles horizontal vertical")
+  aACC   (t! aero "layout accordion horizontal vertical")
+  aFLT   (t! aero "layout floating tiling")
+  aFUL   (t! aero "fullscreen")
+  aFNG   (t! aero "fullscreen on --no-outer-gaps")
+
+  aRW-   (t! aero "resize width -50")
+  aRH+   (t! aero "resize height +50")
+  aRH-   (t! aero "resize height -50")
+  aRS-   (t! aero "resize smart -100")
+  aRS+   (t! aero "resize smart +100")
+  aBAL   (t! aero "balance")
+
+  ;; --- Window & System Service ---
+  aCLS   (t! aero "close")
+  aCLA   (t! aero "close-others")
+  aFLT_T (t! aero "flatten")
+  aRLD   (t! aero "reload")
+  aMIN   (t! aero "minimize")
+  ;; aNXT   (t! aero "focus dfs-next")
+  ;; aPRV   (t! aero "focus dfs-prev")
+)

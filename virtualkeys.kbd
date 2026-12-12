@@ -1,0 +1,6 @@
+(defvirtualkeys
+  ;; Test 1: Types "hello" wherever your cursor is
+  vk-hello (macro h e l l o)
+  ;; Test 2: Acts like holding down CapsLock or Shift, or a temporary layer
+  vk-shift lsft
+)

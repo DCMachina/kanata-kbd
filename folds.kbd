@@ -1,0 +1,294 @@
+
+;; config options  {{{1
+
+;; defsrc  {{{2
+(defsrc
+esc         1     2     3     4     5           6     7     8     9     0      -
+tab         q     w     e     r     t           y     u     i     o     p      [
+caps        a     s     d     f     g           h     j     k     l     ;      '
+lsft        `     z     x     c     v           b     n     m     ,     .      /
+lmet                       spc                     rmet
+)
+
+;; }}}2
+
+;; defcfg  {{{2
+(defcfg
+  concurrent-tap-hold true
+    override-release-on-activation yes
+      danger-enable-cmd yes
+        process-unmapped-keys yes
+)
+;; }}}2
+
+;; deflocalkeys-macos {{{2
+(platform (macos) (deflocalkeys-macos
+  LeftThumb  125 ;; LeftCommand
+  RightThumb 126 ;; RightCommand
+  lbot        41
+  rmid        43
+  rtop        28
+))
+
+;; }}}2
+
+;; defvar  {{{2
+(defvar
+  aeropath   "/Users/dcmachina/.local/bin/aero"
+      aeroswitch "/Users/dcmachina/.local/bin/aeroswitch.sh"
+            spotpath "/Users/dcmachina/.local/bin/sp"
+
+  TAP_TIME   300
+    HOLD_TIME  350
+      QUICK_TAP  250
+        chord-time  50
+
+  ;; Modifier Actions
+  MOD_CMD lmet
+    MOD_OPT lalt
+      MOD_CTL lctl
+        MOD_SFT lsft
+          HYPER   (multi $MOD_CTL $MOD_OPT $MOD_CMD)
+)
+;; }}}2
+
+;; }}}1
+
+;; Templates {{{1
+
+;; Tap-Hold {{{2
+
+;;HRM-HOLD - home-row modifiers
+(deftemplate hrm-hold 
+  (key action)
+    (tap-hold-release $QUICK_TAP $TAP_TIME $key $action))
+
+;;THUMB-HOLD
+(deftemplate thumb-hold 
+  (key action)
+    (tap-hold-press $QUICK_TAP $HOLD_TIME $key $action))
+
+;; Layer-Hold
+;;KEY-thumb-layerER     finger layer tap-holds
+(deftemplate key-layer 
+  (key layer)
+    (tap-hold-release $QUICK_TAP $TAP_TIME $key (layer-while-held $layer)))
+
+;;THUMB-thumb-layerER
+(deftemplate thumb-layer 
+  (key layer)
+    (tap-hold-press $QUICK_TAP $HOLD_TIME $key (layer-while-held $layer)))
+
+;; }}}
+
+;; Application Commands {{{2
+
+(deftemplate switch-app (args)
+(cmd sudo -u dcmachina $aeroswitch $args))
+
+(deftemplate spot (args)
+(cmd sudo -u dcmachina $spotpath $args))
+
+(deftemplate aero (args)
+(cmd "sudo" "-u" "dcmachina" "/bin/sh" "-c" "$0 $1" $aeropath $args))
+
+(deftemplate spvol
+  (pct)
+    (t! spot (vol $pct)))
+;; }}}
+
+;;}}}1
+
+;; tap-hold Home-row and thumbs {{{1
+
+;; Home-Row Modifiers & Hyper {{{2
+
+(defalias
+;; hrm-hold home-row holds
+s     (t! hrm-hold s $MOD_CTL)
+d     (t! hrm-hold d $MOD_OPT)
+f     (t! hrm-hold f $MOD_SFT)
+;; m     (t! hrm-hold m $MOD_SFT)
+,     (t! hrm-hold , $MOD_OPT)
+.     (t! hrm-hold . $MOD_CTL)
+)
+
+;; Thumb keys {{{2
+
+(defalias
+    ;; thumbs
+space      (t! thumb-layer spc numbers)
+Lthumb     (t! thumb-layer S-ret navigation)
+Rthumb     (t! thumb-hold  ret  $MOD_SFT)
+symbs      (t! thumb-layer spc symbols)
+aspace     (t! thumb-layer spc aerospace)
+)
+
+;; Layer-Taps & Shortcuts {{{2
+
+(defalias
+n     (t! key-layer n symbols)
+b     (t! key-layer b aerospace)
+;     (t! key-layer ; aerospace)
+v     (t! key-layer v media)
+)
+
+;; outer-mod keys {{{2
+(defalias
+caps  (t! hrm-hold esc $MOD_CMD)
+a     (t! hrm-hold a $HYPER)
+)
+
+;;}}}1
+
+;; aliases and symbols {{{1
+
+;; dynamic-macro {{{2
+
+(defalias
+  ;; Dynamic macro controls
+  dr0 (dynamic-macro-record 0)
+  dr1 (dynamic-macro-record 1)
+  dp0 (dynamic-macro-play 0)
+  dp1 (dynamic-macro-play 1)
+  dms dynamic-macro-record-stop
+
+  ;; Optional: Use this instead of dms if stopping via chord captures a stray key
+  dst (dynamic-macro-record-stop-truncate 2)
+)
+
+
+;; app hypers {{{2
+
+(defalias
+kca   C-A-M-n ;; kitty
+vca   C-A-M-v ;; qutebrowser
+cca   C-A-M-c ;; chatgpt
+gca   C-A-M-g ;; gemini
+kqt   C-A-M-S-f12 ;; kitty quick terminal
+ksp   C-A-M-S-f11 ;; kitty spotify popup
+)
+
+(defalias 
+kit (t! switch-app kitty)
+gem (t! switch-app gemini)
+qute (t! switch-app qutebrowser)
+)
+;; macOS Shortcuts {{{2
+
+(defalias
+  all  M-a
+  sav  M-s
+  ndo  M-z
+  rdo  M-S-z
+  cut  M-x
+  cpy  M-c
+  pst  M-v
+  cls  M-w
+  fnd  M-f
+  new  M-n
+  tab  M-t
+)
+
+;; Mouse Wheel {{{2
+
+(defalias
+  mwuf (mwheel-up    30 240)
+  mwdf (mwheel-down  30 240)
+  mwu  (mwheel-up    50 120)
+  mwd  (mwheel-down  50 120)
+  mwl  (mwheel-left  50 120)
+  mwr  (mwheel-right 50 120)
+)
+
+;; Symbols {{{2
+
+(defalias
+  !   S-1
+  @   S-2
+  #   AG-3  ;; £ (UK Option+3)
+  £   S-3
+  $   S-4
+  %   S-5
+  ^   S-6
+  &   S-7
+  *   S-8
+  pl  S-9
+  pr  S-0
+
+  __  S--
+  +   S-=
+  {   S-[
+  }   S-]
+  |   S-\
+  :   S-;
+  ''  S-'
+  <   S-,
+  >   S-.
+  ?   S-/
+  ~   S-`
+)
+
+;; Spotify & Audio {{{2
+
+(defalias
+sppp  (t! spot pp)
+spn   (t! spot next)
+spp   (t! spot prev)
+sp+   (t! spot (vol up))
+sp-   (t! spot (vol down))
+
+vdn   vold
+vup   volu
+vmt   mute
+vun   mute
+b+    brup
+b-    brdown
+
+sp10  (t! spvol 10)
+sp20  (t! spvol 20)
+sp30  (t! spvol 30)
+sp40  (t! spvol 40)
+sp50  (t! spvol 50)
+sp60  (t! spvol 60)
+sp70  (t! spvol 70)
+sp80  (t! spvol 80)
+)
+
+;;}}}1
+
+;; defchordsv2 {{{1
+
+(defchordsv2
+  ;; (participating-keys) action timeout-ms release-behaviour (disabled-layers)
+  (r t) (switch
+          ((layer base)) (layer-switch navigation) break
+          ((layer navigation))  (layer-switch base) break
+        ) 50 first-release ()
+  (x c)          @kit  $chord-time all-released ()
+  (c v)          @qute $chord-time all-released ()
+  (x v)          @gem  $chord-time all-released ()
+  ;; (v b)          @qute $chord-time all-released ()
+)
+;; defchordsv2 intercepts physical keys directly—no deflayer edits needed!
+;; Format: (participating-keys) action timeout-ms release-behaviour (disabled-layers)
+;; (defchordsv2
+;;   ;; Slot 0 (Left-hand top/home row)
+;;   (q w) @dr0 50 all-released ()  ;; Record Slot 0
+;;   (a s) @dp0 50 all-released ()  ;; Play Slot 0
+;;
+;;   ;; Slot 1
+;;   (w e) @dr1 50 all-released ()  ;; Record Slot 1
+;;   (s d) @dp1 50 all-released ()  ;; Play Slot 1
+;;
+;;   ;; Stop Recording (Press Q + A together)
+;;   (q a) @dms 50 all-released ()
+;; )
+
+
+;; }}}1
+
+;; Includes {{{1
+
+(include layers.kbd)
+(include aero.kbd)
